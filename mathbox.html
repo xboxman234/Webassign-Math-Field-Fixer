@@ -1,15 +1,29 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-    
+
   <script src="mathlive.min.js"></script>
   <script src="mathbox.js"></script>
   <style>
-    body { margin: 0; overflow: hidden; }
-    math-field { width: 100%; font-size: 20px; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: white;
+    }
+
+    math-field {
+      width: 100%;
+      font-size: 20px;
+      --contains-highlight-background-color:"red"
+    }
   </style>
 </head>
-<body >
+
+<body>
   <math-field></math-field>
+  <div style="display: flex; justify-content: center;align-items: center; margin: 0px;">
+  <p  style="font-size: large; display: flex;">Press Enter When Done</p></div>
 </body>
+
 </html>

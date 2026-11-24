@@ -13,6 +13,7 @@ window.addEventListener("message", (e) => {
         //document.activeElement.dispatchEvent(cE);
         badMathInput.querySelector("input").focus();
         badMathInput.querySelector("input").dispatchEvent(cE);
+        document.getElementById("theOnlyGoodInput")?.remove();
 
     }
 })
@@ -28,6 +29,7 @@ document.querySelectorAll(".mathtype-wrapper").forEach((BMI) => {
 document.addEventListener("click", (e) => {
     if (!e.target.closest(".mathtype-wrapper")) {
         document.getElementById("theOnlyGoodInput")?.remove();
+        badMathInput.focus();
     }
 });
 function makeMathInput(BMI) {
@@ -43,8 +45,8 @@ function makeMathInput(BMI) {
     box.style.zIndex = "999";
     box.id = "theOnlyGoodInput";
     document.body.appendChild(box);
-    box.addEventListener("load", () => {
+    /*box.addEventListener("load", () => {
         box.contentWindow.focus();
-    })
+    })*/
 
 }

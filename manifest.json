@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Webassign Math Fields",
+  "description": "Adds textboxes to Webassign math fields for assisted typing.",
+  "version": "1.0",
+  "web_accessible_resources": [
+    {
+      "resources": ["mathbox.html","mathbox.js",
+        "mathlive.min.js",
+        "fonts/*",
+        "sounds/*",
+        "types/*"
+      ],
+      "matches": [
+        "https://www.webassign.net/*"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "js": [
+        "mathlive.min.js",
+        "content-script.js","mathbox.js"
+      ],
+      "matches": [
+        "https://www.webassign.net/web/Student/Assignment-Responses/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

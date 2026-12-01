@@ -16,6 +16,8 @@ window.addEventListener("message", (e) => {
             badMathInput.firstElementChild.firstElementChild.click()
 
             setTimeout(() => {
+                badMathInput.firstElementChild.firstElementChild.click()
+
                 const buttons = document.querySelectorAll('[value="Submit Answer (or press enter)"]');
                 //console.log(buttons);
                 [...buttons].find((b) => {
@@ -23,10 +25,10 @@ window.addEventListener("message", (e) => {
                     return badMathInput.compareDocumentPosition(b) === Node.DOCUMENT_POSITION_FOLLOWING;
                 })?.click();
                 console.log("should have clicked")
-            }, 300);
+            }, 3200);
 
 
-        }, 500)
+        }, 2)
 
 
 

@@ -11,7 +11,8 @@ window.addEventListener("message", (e) => {
         setTimeout(() => {
             const ed = window.mathTypeEditor[document.querySelector(".mathtype.mtOpen").dataset.type];
             ed.editorModel.setLaTeX(e.data.othervalue);
+        //document.activeElement.click();
 
-        }, 1000);
+        }, 700);
     }
 });

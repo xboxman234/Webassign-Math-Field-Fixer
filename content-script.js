@@ -2,17 +2,28 @@ console.log("Script successfully injected type shi");
 let badMathInput;
 
 window.addEventListener("message", (e) => {
-    console.log("message recived")
-    console.log(badMathInput)
-    console.log("mathml:" + e.data.value)
-    console.log("latex:" + e.data.othervalue)
+    //console.log("message recived")
+    //console.log(badMathInput)
+    //console.log("mathml:" + e.data.value)
+    //console.log("latex:" + e.data.othervalue)
     if (e?.data.type == "latex") {
         console.log("mathml recieved from my input")
-        badMathInput.nextElementSibling.value = e.data.value;
+        //badMathInput.setAttribute("oldValue", e.data.othervalue)
+        //badMathInput.nextElementSibling.value = e.data.value;
         document.getElementById("theOnlyGoodInput")?.remove();
         setTimeout(() => {
 
             badMathInput.firstElementChild.firstElementChild.click()
+
+            setTimeout(() => {
+                const buttons = document.querySelectorAll('[value="Submit Answer (or press enter)"]');
+                //console.log(buttons);
+                [...buttons].find((b) => {
+                    console.log(b, badMathInput.compareDocumentPosition(b))
+                    return badMathInput.compareDocumentPosition(b) === Node.DOCUMENT_POSITION_FOLLOWING;
+                })?.click();
+                console.log("should have clicked")
+            }, 300);
 
 
         }, 500)
@@ -25,9 +36,9 @@ window.addEventListener("message", (e) => {
         badMathInput.firstElementChild.firstElementChild.click()
 
     }
-    if(e?.data.type=="resize"){
+    if (e?.data.type == "resize") {
         console.log("RESEIZE")
-        document.getElementById("theOnlyGoodInput").style.height=e.data.height+"px";
+        document.getElementById("theOnlyGoodInput").style.height = e.data.height + "px";
     }
 })
 
@@ -54,6 +65,9 @@ document.addEventListener("click", (e) => {
 });
 function makeMathInput(BMI) {
     badMathInput = BMI;
+    //if (!badMathInput.hasAttribute("oldValue")) {
+    //  badMathInput.setAttribute("oldValue", "")
+    //}
     document.getElementById("theOnlyGoodInput")?.remove();
     const box = document.createElement("iframe");
     box.addEventListener('load', () => {
@@ -73,6 +87,7 @@ function makeMathInput(BMI) {
         document.body.appendChild(box);
 
     }, 500);
-    
+
+
 
 }

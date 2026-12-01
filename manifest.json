@@ -5,7 +5,9 @@
   "version": "1.0",
   "web_accessible_resources": [
     {
-      "resources": ["mathbox.html","mathbox.js",
+      "resources": [
+        "mathbox.html",
+        "mathbox.js",
         "mathlive.min.js",
         "fonts/*",
         "sounds/*",
@@ -20,12 +22,23 @@
     {
       "js": [
         "mathlive.min.js",
-        "content-script.js","mathbox.js"
+        "content-script.js",
+        "mathbox.js"
       ],
       "matches": [
         "https://www.webassign.net/web/Student/Assignment-Responses/*"
       ],
       "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.webassign.net/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"  
     }
   ]
 }

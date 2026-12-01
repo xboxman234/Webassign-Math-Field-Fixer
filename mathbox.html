@@ -12,21 +12,228 @@
       background-color: white;
     }
 
+    math-field::part(virtual-keyboard-toggle) {
+      display: none;
+    }
+
+math-field::part(menu-toggle) {
+      display: none;
+    }
+
     math-field {
+
       width: 100%;
       font-size: 20px;
       --contains-highlight-background-color: "red"
+
+    }
+
+    table {
+      border-collapse: collapse;
+    }
+
+    table,
+    th,
+    td {
+      border: 1px solid black;
+    }
+
+    th,
+    td {
+      padding: 8px;
+    }
+    #definitions:hover{
+      color: blue;
+      cursor: pointer;
     }
   </style>
 </head>
 
 <body>
-  <math-field></math-field>
-  <div style="display: flex; justify-content: center;align-items: center; margin: 0px;">
-    <p style="font-size: large; display: flex;">Press Enter When Done</p>
+  <math-field placeholder="Press\:Enter\:to\:Insert"></math-field>
+  <div style="display: flex; justify-content: center;align-items: center; margin: 0px; flex-direction: column;">
+    <p id="definitions" style="font-size: large; display: flex;">Definitions</p>
+    <table class="greek-table" style="display: none">
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Symbol</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Most Common Lowercase -->
+        <tr>
+          <td>pi</td>
+          <td>&pi;</td>
+        </tr>
+        <tr>
+          <td>theta</td>
+          <td>&theta;</td>
+        </tr>
+        <tr>
+          <td>alpha</td>
+          <td>&alpha;</td>
+        </tr>
+        <tr>
+          <td>beta</td>
+          <td>&beta;</td>
+        </tr>
+        <tr>
+          <td>gamma</td>
+          <td>&gamma;</td>
+        </tr>
+        <tr>
+          <td>delta</td>
+          <td>&delta;</td>
+        </tr>
+        <tr>
+          <td>lambda</td>
+          <td>&lambda;</td>
+        </tr>
+        <tr>
+          <td>mu</td>
+          <td>&mu;</td>
+        </tr>
+        <tr>
+          <td>sigma</td>
+          <td>&sigma;</td>
+        </tr>
+        <tr>
+          <td>omega</td>
+          <td>&omega;</td>
+        </tr>
+        <tr>
+          <td>phi</td>
+          <td>&phi;</td>
+        </tr>
+        <tr>
+          <td>epsilon</td>
+          <td>&epsilon;</td>
+        </tr>
+        <tr>
+          <td>rho</td>
+          <td>&rho;</td>
+        </tr>
+        <tr>
+          <td>tau</td>
+          <td>&tau;</td>
+        </tr>
+        <tr>
+          <td>psi</td>
+          <td>&psi;</td>
+        </tr>
+        <tr>
+          <td>eta</td>
+          <td>&eta;</td>
+        </tr>
+        <tr>
+          <td>zeta</td>
+          <td>&zeta;</td>
+        </tr>
+        <tr>
+          <td>xi</td>
+          <td>&xi;</td>
+        </tr>
+        <tr>
+          <td>nu</td>
+          <td>&nu;</td>
+        </tr>
+        <tr>
+          <td>kappa</td>
+          <td>&kappa;</td>
+        </tr>
+        <tr>
+          <td>chi</td>
+          <td>&chi;</td>
+        </tr>
+        <tr>
+          <td>iota</td>
+          <td>&iota;</td>
+        </tr>
+        <tr>
+          <td>upsilon</td>
+          <td>&upsilon;</td>
+        </tr>
+        <tr>
+          <td>omicron</td>
+          <td>&omicron;</td>
+        </tr>
+
+        <!-- Common Uppercase (MathLive Commands) -->
+        <tr>
+          <td>Delta</td>
+          <td>&Delta;</td>
+        </tr>
+        <tr>
+          <td>Sigma</td>
+          <td>&Sigma;</td>
+        </tr>
+        <tr>
+          <td>Omega</td>
+          <td>&Omega;</td>
+        </tr>
+        <tr>
+          <td>Theta</td>
+          <td>&Theta;</td>
+        </tr>
+        <tr>
+          <td>Pi</td>
+          <td>&Pi;</td>
+        </tr>
+        <tr>
+          <td>Phi</td>
+          <td>&Phi;</td>
+        </tr>
+        <tr>
+          <td>Psi</td>
+          <td>&Psi;</td>
+        </tr>
+        <tr>
+          <td>Gamma</td>
+          <td>&Gamma;</td>
+        </tr>
+        <tr>
+          <td>Lambda</td>
+          <td>&Lambda;</td>
+        </tr>
+        <tr>
+          <td>Xi</td>
+          <td>&Xi;</td>
+        </tr>
+        <tr>
+          <td>Upsilon</td>
+          <td>&Upsilon;</td>
+        </tr>
+
+        <!-- Variants -->
+        <tr>
+          <td>varepsilon</td>
+          <td>&varepsilon;</td>
+        </tr>
+        <tr>
+          <td>varphi</td>
+          <td>&varphi;</td>
+        </tr>
+        <tr>
+          <td>vartheta</td>
+          <td>&vartheta;</td>
+        </tr>
+        <tr>
+          <td>varrho</td>
+          <td>&varrho;</td>
+        </tr>
+        <tr>
+          <td>varsigma</td>
+          <td>&varsigma;</td>
+        </tr>
+        <tr>
+          <td>varpi</td>
+          <td>&varpi;</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
-  <br><br><br><br><br><br>
-  <p>f</p>
+
 </body>
 
 </html>

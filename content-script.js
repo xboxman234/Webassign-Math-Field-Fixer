@@ -7,11 +7,14 @@ window.addEventListener("message", (e) => {
     //console.log("mathml:" + e.data.value)
     //console.log("latex:" + e.data.othervalue)
     if (e?.data.type == "latex") {
+        //window.alert(e.data.othervalue)
+
         console.log("mathml recieved from my input")
         //badMathInput.setAttribute("oldValue", e.data.othervalue)
         //badMathInput.nextElementSibling.value = e.data.value;
         document.getElementById("theOnlyGoodInput")?.remove();
         setTimeout(() => {
+            badMathInput.nextElementSibling.value=badMathInput.nextElementSibling.value.replace()
 
             badMathInput.firstElementChild.firstElementChild.click()
 
@@ -20,11 +23,12 @@ window.addEventListener("message", (e) => {
 
                 const buttons = document.querySelectorAll('[value="Submit Answer (or press enter)"]');
                 //console.log(buttons);
+                if (e.data.checked){
                 [...buttons].find((b) => {
                     console.log(b, badMathInput.compareDocumentPosition(b))
                     return badMathInput.compareDocumentPosition(b) === Node.DOCUMENT_POSITION_FOLLOWING;
                 })?.click();
-                console.log("should have clicked")
+                console.log("should have clicked")} 
             }, 3200);
 
 
@@ -34,6 +38,7 @@ window.addEventListener("message", (e) => {
 
     } if (e?.data.type == "remove") {
         console.log("ran remove")
+
         document.getElementById("theOnlyGoodInput")?.remove();
         badMathInput.firstElementChild.firstElementChild.click()
 
@@ -48,6 +53,7 @@ document.querySelectorAll(".mathtype-wrapper").forEach((BMI) => {
 
     BMI.addEventListener("click", (e) => {
         if (e.isTrusted) {
+
             makeMathInput(BMI);
         }
     })
@@ -66,6 +72,8 @@ document.addEventListener("click", (e) => {
     }
 });
 function makeMathInput(BMI) {
+
+
     badMathInput = BMI;
     //if (!badMathInput.hasAttribute("oldValue")) {
     //  badMathInput.setAttribute("oldValue", "")
@@ -76,13 +84,17 @@ function makeMathInput(BMI) {
         console.log("test")
         box.focus();
         box.contentWindow.focus();
+        box.contentWindow.postMessage({
+            "type":"start",
+            "start": BMI.nextElementSibling.value
+        }, new URL(box.src).origin)
     });
     box.src = chrome.runtime.getURL("mathbox.html");
     const rect = BMI.getBoundingClientRect();
     box.style.top = rect.bottom + window.scrollY + 5 + "px"
     box.style.left = rect.left + window.scrollX + "px";
     box.style.position = "absolute";
-    box.style.height = "100px";
+    box.style.height = "120px";
     box.style.zIndex = "999";
     box.id = "theOnlyGoodInput";
     setTimeout(() => {

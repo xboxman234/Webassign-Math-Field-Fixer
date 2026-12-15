@@ -1,1 +1,2 @@
 Webassign math textboxes have awful formatting that makes it hard to work with. For example, trying to delete a closed parenthises deletes the whole term inside. Text shortcuts like int,pi,theta, and sigma dont turn into their greek letters. You cannot press tab to get out of a layer of indentation, you must phisically click. This extension adds a textbox that has Desmos style math typing.
+[Extension Store Page](https://chromewebstore.google.com/detail/webassign-math-fields/feghjaaaamiofpgpjdloeglnmfjnblbe?authuser=0&hl=en)
